@@ -557,9 +557,10 @@ async function processComment(job: Job<ProcessCommentJob>): Promise<void> {
       update: {},
     });
 
-    // Public reply leg — decoupled from the DM and posted first so a DM failure
-    // (e.g. a non-follower whose messaging is restricted) never suppresses it.
-    // Idempotent across retries via publicReplySentAt.
+    // Public reply leg — posted only once the DM has actually been delivered, so
+    // the comment never says "check your DMs" while the DM is still queued or
+    // failed. Idempotent across retries via publicReplySentAt.
+    const postPublicReply = async () => {
     const replyPool =
       automation.publicReplyMessages.length > 0
         ? automation.publicReplyMessages
@@ -610,6 +611,8 @@ async function processComment(job: Job<ProcessCommentJob>): Promise<void> {
           .catch(() => {});
       }
     }
+    };
+    if (alreadyDmd) await postPublicReply();
 
     // DM already sent on an earlier pass; the public reply retry above was all
     // this run needed. Don't re-send the DM.
@@ -856,6 +859,7 @@ async function processComment(job: Job<ProcessCommentJob>): Promise<void> {
           errorMessage: null,
         },
       });
+      await postPublicReply();
       // The account can still open conversations: start the refusal count again.
       await recordDelivery(instagramAccountId).catch((recordError) =>
         console.error(

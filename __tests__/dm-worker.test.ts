@@ -2158,7 +2158,11 @@ it("retains the public reply claim if sending succeeded but its log write failed
   const { sendCommentReply } = await import("@/lib/meta/client");
   vi.mocked(sendCommentReply).mockResolvedValue({ id: "public-reply" });
   mockPrisma.automation.findMany.mockResolvedValue([{ ...mockAutomation, publicReplyEnabled: true, publicReplyMessages: ["Sent!"] }]);
-  mockPrisma.dmLog.update.mockRejectedValueOnce(new Error("Lost database connection after public send"));
+  // The DM is marked SENT first; the public reply is posted after it, so the
+  // second log write is the one that fails.
+  mockPrisma.dmLog.update
+    .mockResolvedValueOnce({})
+    .mockRejectedValueOnce(new Error("Lost database connection after public send"));
   const process = getProcessor();
   await process(createMockJob());
   expect(mockPrisma.dmLog.update).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ publicReplyDeliveryUnconfirmed: true }) }));
@@ -2166,4 +2170,16 @@ it("retains the public reply claim if sending succeeded but its log write failed
   await process({ ...createMockJob(), id: "next-poll" });
   expect(sendCommentReply).toHaveBeenCalledTimes(1);
   expect(mockSendPrivateReply).toHaveBeenCalledTimes(1);
+});
+
+it("posts the public reply only after the DM is delivered", async () => {
+  const { sendCommentReply } = await import("@/lib/meta/client");
+  vi.mocked(sendCommentReply).mockResolvedValue({ id: "public-reply" });
+  mockPrisma.automation.findMany.mockResolvedValue([{ ...mockAutomation, publicReplyEnabled: true, publicReplyMessages: ["Sent!"] }]);
+  await getProcessor()(createMockJob());
+  expect(mockSendPrivateReply).toHaveBeenCalledTimes(1);
+  expect(sendCommentReply).toHaveBeenCalledTimes(1);
+  expect(vi.mocked(sendCommentReply).mock.invocationCallOrder[0]).toBeGreaterThan(
+    mockSendPrivateReply.mock.invocationCallOrder[0]
+  );
 });
