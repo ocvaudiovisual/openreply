@@ -1,0 +1,7 @@
+# Só para desenvolvimento local: caixa de e-mail falsa para ver o link de login em http://localhost:8025
+services:
+  mailpit:
+    image: axllent/mailpit
+    ports:
+      - "1025:1025"
+      - "8025:8025"

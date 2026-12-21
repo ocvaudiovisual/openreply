@@ -3,21 +3,33 @@
 /* ManyChat Alternative — Design System
    Plain and functional. No gradients, glass, glow, or animation. */
 
+/* Identidade visual felipealmeidavb.com: só preto, branco e cinzas; Inter Tight + Roboto Mono + Instrument Serif. */
+@font-face{font-family:"Inter Tight";src:url(/fonts/InterTight-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Roboto Mono";src:url(/fonts/RobotoMono-latin.woff2) format("woff2");font-weight:100 700;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(/fonts/InstrumentSerif-Italic-latin.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}
+
 @theme inline {
-  --color-background: #ffffff;
-  --color-foreground: #18181b;
-  --color-surface: #f7f7f8;
-  --color-surface-hover: #efeff1;
-  --color-border: #e4e4e7;
-  --color-border-hover: #d4d4d8;
-  --color-muted: #71717a;
-  --color-accent: #f97316;
-  --color-accent-hover: #ea580c;
-  --color-success: #16a34a;
-  --color-error: #dc2626;
-  --color-warning: #d97706;
-  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, monospace;
+  --color-background: #E4E4E4;
+  --color-foreground: #111111;
+  --color-surface: #ECEBE7;
+  --color-surface-hover: #F5F4F0;
+  --color-border: rgba(0, 0, 0, 0.12);
+  --color-border-hover: rgba(0, 0, 0, 0.3);
+  --color-muted: #6B6964;
+  --color-accent: #111111;
+  --color-accent-hover: #000000;
+  --color-success: #2F6B3F;
+  --color-error: #8A1C1C;
+  --color-warning: #8A5A12;
+  --font-sans: "Inter Tight", system-ui, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, monospace;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-2xl: 28px;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
 }
 
 html {
@@ -106,3 +118,36 @@ select:focus-visible {
   font-display: swap;
 }
 .zernio-sponsor { font-family: 'Zernio Geist', sans-serif; }
+
+/* ---------- Assinatura visual felipealmeidavb.com ---------- */
+body { -webkit-font-smoothing: antialiased; letter-spacing: -0.005em; }
+.rounded { border-radius: 12px; }
+
+/* Botões de ação: pílula preta, mono em caixa alta, leve zoom no hover (como os CTAs do site) */
+a.bg-accent, button.bg-accent {
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #F5F4F0;
+  transition: transform .5s var(--ease-out), background .3s;
+}
+a.bg-accent:hover, button.bg-accent:not(:disabled):hover { transform: scale(1.03); }
+a.bg-accent:active, button.bg-accent:active { transform: scale(.97); }
+
+/* Cartões: superfície clara, borda fina, cantos grandes */
+.panel { border-radius: 24px; border-color: var(--color-border); }
+
+/* Títulos de página: caixa alta, peso 800, colado */
+.titulo-site { font-weight: 800; letter-spacing: -.05em; line-height: .95; text-transform: uppercase; }
+.rotulo { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; }
+
+/* Entrada dos cartões em sequência */
+@media (prefers-reduced-motion: no-preference) {
+  main .panel { animation: sobe .8s var(--ease-out) both; }
+  main .panel:nth-child(2) { animation-delay: .06s; }
+  main .panel:nth-child(3) { animation-delay: .12s; }
+  main .panel:nth-child(4) { animation-delay: .18s; }
+  @keyframes sobe { from { opacity: 0; transform: translateY(24px); } }
+}
