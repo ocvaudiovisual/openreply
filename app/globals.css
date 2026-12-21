@@ -151,3 +151,21 @@ a.bg-accent:active, button.bg-accent:active { transform: scale(.97); }
   main .panel:nth-child(4) { animation-delay: .18s; }
   @keyframes sobe { from { opacity: 0; transform: translateY(24px); } }
 }
+
+/* Tela de login com a identidade do site (sobrescreve o site.css do OpenReply) */
+.site.auth {
+  --bg: #E4E4E4; --s1: #ECEBE7; --s2: #F5F4F0; --s3: rgba(0,0,0,.12); --s4: rgba(0,0,0,.3);
+  --fg: #111; --muted: #6B6964; --dim: #6B6964; --orange: #111; --peach: #F5F4F0;
+  font-family: var(--font-sans) !important;
+}
+.site.auth .auth-card { border-radius: 28px; padding: 40px 32px; box-shadow: 0 8px 32px rgba(0,0,0,.08); }
+.site.auth .auth-head { text-align: left; }
+.site.auth .auth-rotulo { display: block; color: var(--muted); }
+.site.auth .auth-titulo { font-size: clamp(44px, 12vw, 64px); margin-top: 12px; }
+.site.auth input { border-radius: 14px; font-family: var(--font-sans); }
+.site.auth button[type="submit"], .site.auth .btn-primary {
+  border-radius: 999px; background: #111; color: #F5F4F0; height: 56px;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  transition: transform .5s var(--ease-out);
+}
+.site.auth button[type="submit"]:hover { transform: scale(1.02); }
