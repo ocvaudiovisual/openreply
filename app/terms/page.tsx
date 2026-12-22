@@ -1,53 +1,78 @@
 import type { Metadata } from "next";
-import LegalShell from "@/components/legal-shell";
+import LegalShell, { CONTATO } from "@/components/legal-shell";
 
 export const metadata: Metadata = {
-  title: "Terms of Service - OpenReply",
-  description:
-    "Terms for using OpenReply's Instagram comment-to-DM campaign software.",
+  title: "Termos de Uso — ChatFoda",
+  description: "Regras de uso do ChatFoda.",
 };
 
 export default function TermsPage() {
   return (
     <LegalShell
-      title="Terms of Service"
-      description="These terms define acceptable use for OpenReply's hosted Instagram comment-to-DM campaign service."
-      updatedAt="May 24, 2026"
+      title="Termos de Uso"
+      description="Estas regras valem para o uso do ChatFoda, ferramenta de respostas automáticas a comentários no Instagram operada por Felipe Almeida."
+      updatedAt="21 de dezembro de 2026"
     >
       <section>
-        <h2 className="text-xl font-bold text-white">Authorized Use</h2>
-        <p className="mt-3">
-          You may use OpenReply only with Instagram professional accounts you
-          own or are authorized to manage. You are responsible for the campaigns,
-          keywords, links, and messages you configure.
+        <h2>Quem pode usar</h2>
+        <p>
+          O acesso ao painel é restrito a pessoas autorizadas pelo operador. Só
+          podem ser conectadas contas profissionais do Instagram das quais a
+          pessoa é dona ou que ela está autorizada a gerenciar.
         </p>
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-white">Platform Compliance</h2>
-        <p className="mt-3">
-          You agree to follow Meta Platform Terms, Instagram policies, applicable
-          messaging rules, privacy laws, advertising rules, and anti-spam laws.
-          OpenReply may rate-limit, pause, or disable campaigns that create
-          compliance, abuse, security, or deliverability risk.
+        <h2>Como funciona</h2>
+        <p>
+          Quando alguém comenta uma palavra-chave em um post da conta conectada,
+          o ChatFoda envia uma mensagem direta a essa pessoa e responde o
+          comentário. Só respondemos quem comentou; nunca enviamos mensagens a
+          quem não interagiu com a conta.
         </p>
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-white">Availability</h2>
-        <p className="mt-3">
-          OpenReply depends on third-party platforms including Meta, email,
-          hosting, database, and queue providers. We work to operate the
-          service reliably, but uninterrupted availability is not guaranteed.
+        <h2>Responsabilidades</h2>
+        <ul>
+          <li>
+            O dono da conta é responsável pelas mensagens, links e palavras-chave
+            que configura.
+          </li>
+          <li>
+            O uso deve seguir os Termos da Plataforma da Meta, as Diretrizes da
+            Comunidade do Instagram e a legislação brasileira.
+          </li>
+          <li>
+            É proibido usar o ChatFoda para spam, golpes, conteúdo enganoso ou
+            para coletar dados de terceiros.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Disponibilidade</h2>
+        <p>
+          O envio depende da API do Instagram e dos limites definidos pela Meta.
+          Mensagens podem atrasar ou não ser enviadas quando a Meta recusar o
+          envio. O serviço é oferecido como está, sem garantia de
+          disponibilidade contínua.
         </p>
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-white">Open-Source Core</h2>
-        <p className="mt-3">
-          The public repository is MIT licensed. Hosted SaaS infrastructure,
-          managed support, agency workflows, analytics, reports, and other paid
-          service features may be provided separately from the open-source core.
+        <h2>Encerramento</h2>
+        <p>
+          Você pode desconectar o Instagram a qualquer momento. O operador pode
+          suspender o acesso em caso de uso indevido.
+        </p>
+      </section>
+
+      <section>
+        <h2>Contato</h2>
+        <p>
+          Dúvidas sobre estes termos:{" "}
+          <a href={`mailto:${CONTATO}`}>{CONTATO}</a>.
         </p>
       </section>
     </LegalShell>
