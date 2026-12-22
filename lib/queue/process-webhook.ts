@@ -126,6 +126,40 @@ export async function processInstagramWebhook({ payload: incoming, provider, wor
           data: { workspaceId: account.workspaceId },
         });
       }
+
+      // A typed reply ("segui", "cadê?") to a follow prompt counts as a tap on
+      // "I'm following": re-check the follow and send the link to followers.
+      // fallback = confirmed followers only, and never a second link.
+      const gated = await prisma.dmLog.findMany({
+        where: {
+          commenterId: event.senderId,
+          status: "SENT",
+          automation: {
+            isActive: true,
+            requireFollow: true,
+            instagramAccount: { instagramId: event.instagramAccountId },
+          },
+        },
+        select: { automationId: true },
+        distinct: ["automationId"],
+      });
+      for (const { automationId } of gated) {
+        await queue.add(
+          POSTBACK_JOB_NAME,
+          {
+            instagramAccountId: event.instagramAccountId,
+            accountConnectionId: account.id,
+            userId: event.senderId,
+            payload: `followcheck:${automationId}`,
+            fallback: true,
+          },
+          {
+            jobId: `reply_followcheck_${event.instagramAccountId}_${automationId}_${Buffer.from(
+              event.messageId
+            ).toString("base64url")}`,
+          }
+        );
+      }
     }
 
     // If a user reads the opening DM and never taps the button, deliver the
