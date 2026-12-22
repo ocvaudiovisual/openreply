@@ -8,7 +8,7 @@ import { ensureWorkspaceForUser } from "@/lib/workspace";
 
 export async function generateMetadata() {
   const { t } = await getI18n();
-  return { title: "Felipe Almeida — Automação do direct" };
+  return { title: "ChatFoda" };
 }
 
 export default async function DashboardLayout({

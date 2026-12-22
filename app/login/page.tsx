@@ -14,7 +14,7 @@ const SETUP_DOCS_URL = `${GITHUB_URL}/blob/main/docs/setup.md`;
 export async function generateMetadata() {
   const { t } = await getI18n();
   return {
-    title: t("Login - OpenReply"),
+    title: "Entrar — ChatFoda",
     description: t("Sign in to manage Instagram comment-to-DM campaigns."),
   };
 }
@@ -82,7 +82,7 @@ export default async function LoginPage({
             <div className="auth-head">
               <span className="rotulo auth-rotulo">Automação do direct</span>
               <h1 className="titulo-site auth-titulo">
-                {checkEmail ? t("Check your email") : <>Felipe<br />Almeida</>}
+                {checkEmail ? t("Check your email") : <span className="foda"><em>Chat</em><b>Foda</b></span>}
               </h1>
               <p className="body-6">
                 {checkEmail

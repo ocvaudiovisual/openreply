@@ -196,7 +196,7 @@ export async function GET(request: NextRequest) {
   );
 
   const firstName =
-    user?.name?.trim().split(/\s+/)[0] ||
+    user?.name?.trim() ||
     user?.email?.split("@")[0] ||
     null;
 
