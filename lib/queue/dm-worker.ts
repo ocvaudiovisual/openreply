@@ -1233,8 +1233,14 @@ async function processPostback(job: Job<ProcessPostbackJob>): Promise<void> {
           .catch(() => {});
       }
 
+      // Someone who tapped "I'm following" without following gets a distinct
+      // "checked, you're not following yet" message instead of the same prompt.
+      const rejectedMessage = fromOpeningDm
+        ? null
+        : process.env.FOLLOW_REJECTED_MESSAGE?.trim();
       const promptText = renderMessageWithoutLink({
         message:
+          rejectedMessage ||
           automation.followPromptMessage ||
           "quick favor before i send your link. i don't make any money from this, it's free. if you want to support me, just don't unfollow after, and star the repo on github if it helps you. tap the button once you're following and i'll send it over",
         commenterName,

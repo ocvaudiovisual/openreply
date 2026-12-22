@@ -1994,6 +1994,38 @@ describe("DM Worker — follow-gate re-check", () => {
     // Nor is it a rejection: they were never told to follow before this.
     expect(mockPrisma.operationalEvent.create).not.toHaveBeenCalled();
   });
+
+  it("tells someone who claimed to follow but didn't that it was checked, not the same prompt", async () => {
+    mockPrisma.automation.findFirst.mockResolvedValue(gated);
+    mockGetUserFollowStatus.mockResolvedValue(false);
+    process.env.FOLLOW_REJECTED_MESSAGE = "conferi, @{username}, ainda nao segue";
+    try {
+      await getProcessor()(
+        createMockPostbackJob({
+          instagramAccountId: "ig_456",
+          userId: "commenter_999",
+          payload: "followcheck:auto_789",
+          followRecheck: true,
+          followRecheckAttempt: 2,
+        })
+      );
+      expect(mockSendDirectMessageWithButton.mock.calls[0][3]).toMatch(/^conferi, @.+, ainda nao segue$/);
+
+      mockSendDirectMessageWithButton.mockClear();
+      await getProcessor()(
+        createMockPostbackJob({
+          instagramAccountId: "ig_456",
+          userId: "commenter_999",
+          payload: "followcheck:auto_789:open",
+          mid: "mid_open",
+        })
+      );
+      // The opening tap is a first contact: it still gets the normal prompt.
+      expect(mockSendDirectMessageWithButton.mock.calls[0][3]).not.toMatch(/conferi/);
+    } finally {
+      delete process.env.FOLLOW_REJECTED_MESSAGE;
+    }
+  });
 });
 
 describe("DM Worker — follow re-check acknowledgement", () => {
